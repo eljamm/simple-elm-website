@@ -1,0 +1,5 @@
+## Nix ##
+.direnv*
+.pre-commit-config.yaml
+result*
+treefmt.toml
