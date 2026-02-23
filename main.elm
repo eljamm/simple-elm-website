@@ -1,0 +1,40 @@
+import Browser
+import Html exposing (Html, button, div, text)
+import Html.Events exposing (onClick)
+
+-- MAIN
+
+main = Browser.sandbox { init = init, update = update, view = view }
+
+-- MODEL
+
+type alias Model = Int
+
+init : Model
+init = 0
+
+-- UPDATE
+
+type Msg = Increment | Decrement
+
+-- Takes a message and a model and gives you a new model
+update : Msg -> Model -> Model
+
+update msg model =
+    case msg of
+        Increment -> model + 1
+        Decrement -> model - 1
+
+-- VIEW
+
+view : Model -> Html Msg
+
+-- Here, it looks like we're layering elements.
+-- We have a `div` which contains 2 buttons and a display.
+-- Clicking on each one appropriately updates the model.
+view model =
+    div []
+    [ button [ onClick Decrement ] [ text "-" ]
+    , div [] [ text (String.fromInt model) ]
+    , button [ onClick Increment ] [ text "+" ]
+    ]

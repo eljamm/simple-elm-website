@@ -158,6 +158,18 @@ We can break an Elm program into 3 parts:
 - View: state -> HTML
 - Update: messages -> update state
 
+See the [button example](./main.elm) for how all of this fits together.
+
+**PS:** the code uses: type annotations, type aliases, and custom types.
+
+## Main
+
+## Model
+
+## View
+
+## Update
+
 # Resources
 
 - [Learn You an Elm](https://learnyouanelm.github.io/)
