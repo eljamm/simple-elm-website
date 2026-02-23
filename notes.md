@@ -37,6 +37,48 @@ From what I understand, this is in comparison to the JS, which indeed doesn't ha
 
 It also says that it helps make reliable refactoring, which from my Nix experience is something I fully agree with.
 
+# 02 - Core Language
+
+- values: simple building blocks, often times primitives like strings and integers
+- functions: a way to transform values (inputs -> function -> output)
+
+## Lists
+
+> names =
+> [ "Alice", "Bob", "Chuck" ]
+
+We can do:
+
+```elm
+> names =
+    [ "Alice", "Bob", "Chuck" ]
+
+> List.isEmpty names
+False
+
+> List.length names
+3
+
+> List.reverse names
+
+> numbers =
+    [4,3,2,1]
+
+> List.sort numbers
+
+> increment n =
+    n + 1
+
+> List.map increment numbers
+[5,4,3,2]
+```
+
+I can see now how nice having a type-system in a functional language can be ^-^
+
+Also, Everything is neatly tucked into a namespace, as opposed to having everything in `lib`.
+
+**PS:** all elements of a list must have the same type.
+
 # Resources
 
 - [Learn You an Elm](https://learnyouanelm.github.io/)
