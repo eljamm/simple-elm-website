@@ -7,6 +7,10 @@
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     git-hooks.url = "github:fricklerhandwerk/git-hooks";
     git-hooks.flake = false;
+
+    elm2nix.url = "github:dwayne/elm2nix";
+    elm2nix.inputs.nixpkgs.follows = "nixpkgs";
+    elm2nix.inputs.flake-utils.follows = "flake-utils";
   };
 
   # import flake attributes from ./flake/default.nix

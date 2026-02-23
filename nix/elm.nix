@@ -1,22 +1,19 @@
 {
   lib,
   pkgs,
-  devLib,
-  formatter,
+
+  inputs,
+  system,
   ...
 }:
-lib.makeExtensible (self: {
+{
   shells.default = pkgs.mkShellNoCC {
-    packages =
-      with pkgs;
-      [
-        elmPackages.elm-format
-        elmPackages.elm-language-server
-      ]
-      ++ self.aliases;
+    packages = [
+      inputs.elm2nix.packages.${system}.default
+    ]
+    ++ (with pkgs; [
+      elmPackages.elm-format
+      elmPackages.elm-language-server
+    ]);
   };
-
-  aliases = devLib.mkAliases {
-    ff = formatter.package;
-  };
-})
+}
