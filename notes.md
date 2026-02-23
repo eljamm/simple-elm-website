@@ -79,6 +79,43 @@ Also, Everything is neatly tucked into a namespace, as opposed to having everyth
 
 **PS:** all elements of a list must have the same type.
 
+## Tuples
+
+Unlike lists, tuples values don't have to be the same type.
+
+```elm
+isGoodName name =
+  if String.length name <= 20 then
+    (True, "name accepted!", "hi", "wow")
+  else
+    (False, "name is too long", "no", "wait")
+```
+
+Q: do tuples only return 2-3 elements?
+
+A: yup, else:
+
+```
+-- BAD TUPLE ------------------------------------------------------------- /repl
+
+I only accept tuples with two or three items. This has too many:
+
+2| isGoodName name = (True, "name accepted", "hi", "wow!")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+I recommend switching to records. Each item will be named, and you can use the
+`point.x` syntax to access them.
+
+Note: Read <https://elm-lang.org/0.19.1/tuples> for more comprehensive advice on
+working with large chunks of data in Elm.
+```
+
+## Records
+
+This data structure:
+
+- can hold many values
+- associates eacho value with a name
+
 # Resources
 
 - [Learn You an Elm](https://learnyouanelm.github.io/)
