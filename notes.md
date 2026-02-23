@@ -1,6 +1,6 @@
 # Description
 
-I chose to follow [Learn you an Elm](https://learnyouanelm.github.io/) as a starting point
+I chose to follow [Learn you an Elm](https://learnyouanelm.github.io/) as a starting point. Turns out that's too out of date and I literally had issues running the first code example. So I switched to the [official Elm guide](https://guide.elm-lang.org/).
 
 These are my notes that I took as I read the tutorial.
 
@@ -26,6 +26,16 @@ Does eager evaluation go better with statically-typed languages?
 > Elm uses a very good type system that has type inference.
 
 We don't have to add types when the type-system can guess this, which is a huge boost for development.
+
+---
+
+> there are some things you can only get from a functional language like Elm
+
+According to this, functional programming helps us avoid runtime errors and offers friendly error messages. How is that so?
+
+From what I understand, this is in comparison to the JS, which indeed doesn't have a type system, and thus the lack of build-time checks.
+
+It also says that it helps make reliable refactoring, which from my Nix experience is something I fully agree with.
 
 # Resources
 
