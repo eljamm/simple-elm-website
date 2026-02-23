@@ -116,6 +116,40 @@ This data structure:
 - can hold many values
 - associates eacho value with a name
 
+```elm
+> john =
+  { first = "John"
+  , last = "Hobson"
+  , age = 81
+  }
+
+> john.last
+"Hobson"
+```
+
+Drawing parallels with Nix, records look like attribute sets.
+
+Unlike Nix, though, we can access "fields" through "access functions":
+
+```elm
+> .last john
+"Hobson"
+
+> List.map .last [john,john,john]
+["Hobson","Hobson","Hobson"]
+```
+
+Updating values is a bit different, though:
+
+```elm
+> { john | last = "Adams" }
+{ first = "John" , last = "Adams" , age = 81 }
+```
+
+An important thing to note here is that we're actually creating a new record when we're updating values (we don't have state, ergo functional programming).
+
+The guide says that this is efficient because Elm shares values between records as much as it can.
+
 # Resources
 
 - [Learn You an Elm](https://learnyouanelm.github.io/)
