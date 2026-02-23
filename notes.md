@@ -150,6 +150,14 @@ An important thing to note here is that we're actually creating a new record whe
 
 The guide says that this is efficient because Elm shares values between records as much as it can.
 
+# 03 - The Elm Architecture
+
+We can break an Elm program into 3 parts:
+
+- Model: application state
+- View: state -> HTML
+- Update: messages -> update state
+
 # Resources
 
 - [Learn You an Elm](https://learnyouanelm.github.io/)
