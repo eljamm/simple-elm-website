@@ -77,7 +77,9 @@ viewValidation : Model -> Html Msg
 viewValidation model =
     if String.length model.password < 8 then
         div [ style "color" "red" ] [ text "Password should be at least 8 character long." ]
-        -- TODO: check that password contains upper, lower and numeric
+
+    else if (model.password == model.passwordAgain) && not (String.any Char.isUpper model.password && String.any Char.isLower model.password && String.any Char.isDigit model.password) then
+        div [ style "color" "red" ] [ text "Password not strong enough. It should contain upper case and lower case characters as well as digits." ]
 
     else if model.password == model.passwordAgain then
         div [ style "color" "green" ] [ text "OK" ]
