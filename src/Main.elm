@@ -35,6 +35,8 @@ type Msg
     = Increment
     | Decrement
     | Reset
+    | Increment10
+    | Decrement10
 
 
 update : Msg -> Model -> Model
@@ -48,6 +50,12 @@ update msg model =
 
         Reset ->
             0
+
+        Increment10 ->
+            model + 10
+
+        Decrement10 ->
+            model - 10
 
 
 
@@ -66,7 +74,9 @@ view : Model -> Html Msg
 view model =
     div []
         [ button [ onClick Increment ] [ text "+" ]
+        , button [ onClick Increment10 ] [ text "+ 10" ]
         , div [] [ text (String.fromInt model) ]
         , button [ onClick Decrement ] [ text "-" ]
+        , button [ onClick Decrement10 ] [ text "- 10" ]
         , button [ onClick Reset ] [ text "Reset" ]
         ]
