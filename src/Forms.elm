@@ -75,7 +75,11 @@ viewInput t p v toMsg =
 
 viewValidation : Model -> Html Msg
 viewValidation model =
-    if model.password == model.passwordAgain then
+    if String.length model.password < 8 then
+        div [ style "color" "red" ] [ text "Password should be at least 8 character long." ]
+        -- TODO: check that password contains upper, lower and numeric
+
+    else if model.password == model.passwordAgain then
         div [ style "color" "green" ] [ text "OK" ]
 
     else
