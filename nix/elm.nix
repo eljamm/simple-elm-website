@@ -12,6 +12,7 @@
       inputs.elm2nix.packages.${system}.default
     ]
     ++ (with pkgs; [
+      elmPackages.elm
       elmPackages.elm-format
       elmPackages.elm-language-server
     ]);
