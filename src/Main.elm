@@ -34,10 +34,7 @@ init =
 type Msg
     = Increment
     | Decrement
-
-
-
--- Takes a message and a model and gives you a new model
+    | Reset
 
 
 update : Msg -> Model -> Model
@@ -48,6 +45,9 @@ update msg model =
 
         Decrement ->
             model - 1
+
+        Reset ->
+            0
 
 
 
@@ -68,4 +68,5 @@ view model =
         [ button [ onClick Increment ] [ text "+" ]
         , div [] [ text (String.fromInt model) ]
         , button [ onClick Decrement ] [ text "-" ]
+        , button [ onClick Reset ] [ text "Reset" ]
         ]
