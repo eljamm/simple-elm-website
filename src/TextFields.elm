@@ -10,6 +10,7 @@ import Html.Events exposing (onInput)
 -- MAIN
 
 
+main : Program () Model Msg
 main =
     Browser.sandbox { init = init, update = update, view = view }
 
@@ -51,6 +52,6 @@ view : Model -> Html Msg
 view model =
     div []
         [ input [ placeholder "Text to reverse", value model.content, onInput Change ] []
-        , div [] [ text (String.reverse model.content) ]
-        , div [] [ text (String.fromInt (String.length model.content)) ]
+        , div [] [ text ("- Reversed text: " ++ String.reverse model.content) ]
+        , div [] [ text ("- Text length: " ++ String.fromInt (String.length model.content)) ]
         ]
