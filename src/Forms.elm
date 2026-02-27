@@ -73,16 +73,30 @@ viewInput t p v toMsg =
     input [ type_ t, placeholder p, value v, onInput toMsg ] []
 
 
+validators : List (String -> Bool)
+validators =
+    [ String.any Char.isUpper
+    , String.any Char.isLower
+    , String.any Char.isDigit
+    ]
+
+
+passwordIsSecure : String -> Bool
+passwordIsSecure password =
+    List.all (\validate -> validate password) validators
+
+
 viewValidation : Model -> Html Msg
 viewValidation model =
     if String.length model.password < 8 then
         div [ style "color" "red" ] [ text "Password should be at least 8 character long." ]
 
-    else if (model.password == model.passwordAgain) && not (String.any Char.isUpper model.password && String.any Char.isLower model.password && String.any Char.isDigit model.password) then
-        div [ style "color" "red" ] [ text "Password not strong enough. It should contain upper case and lower case characters as well as digits." ]
-
     else if model.password == model.passwordAgain then
-        div [ style "color" "green" ] [ text "OK" ]
+        if not (passwordIsSecure model.password) then
+            div [ style "color" "red" ] [ text "Password should contain upper case, lower case, and numeric characters." ]
+
+        else
+            div [ style "color" "green" ] [ text "OK" ]
 
     else
         div [ style "color" "red" ] [ text "Passwords do not match!" ]
