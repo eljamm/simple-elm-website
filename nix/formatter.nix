@@ -14,6 +14,8 @@ lib.makeExtensible (self: {
     programs.actionlint.enable = true;
     programs.zizmor.enable = true;
 
+    programs.elm-format.enable = true;
+
     settings.formatter.editorconfig-checker = {
       command = pkgs.editorconfig-checker;
       includes = [ "*" ];
